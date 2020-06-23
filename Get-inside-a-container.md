@@ -249,4 +249,57 @@ stats command is used to get the performance statistics of all the containers ru
 </pre>
 
 
+### Getting inside a container and executing some commands
+Till now we are just spinning up containers. Now let's get inside a container and execute few commands
+**Using it flag**
+We can get inside a container while running `docker container run -it -p 80:80 --name MyNginx2 nginx bash`
+i-> interactive
+t -> tls
+`docker container run -it -p 80:80 --name MyNginx2 nginx bash` -> we are running nginx container and getting into its bash  
 
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container run -it -p 80:80 --name MyNginx2 nginx bash
+root@e8b3a17b8007:/# 
+</pre>
+Lets run few simple commands inside the container
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container run -it -p 80:80 --name MyNginx2 nginx bash
+root@e8b3a17b8007:/# uname -a
+Linux e8b3a17b8007 5.4.0-37-generic #41-Ubuntu SMP Wed Jun 3 18:57:02 UTC 2020 x86_64 GNU/Linux
+root@e8b3a17b8007:/# ls 
+bin  boot  dev	docker-entrypoint.d  docker-entrypoint.sh  etc	home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var</pre>
+
+If look user name root@e8b3a17b8007 it is nothing but container Id.
+**How to come out of bash prompt of the container** exit
+Once you come out of the containers execute `docker container ls -a`
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container ls -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                          PORTS                NAMES
+e8b3a17b8007        nginx               &quot;/docker-entrypoint.…&quot;   7 minutes ago       Exited (0) About a minute ago                        MyNginx2
+b713fbf7b6d2        nginx               &quot;/docker-entrypoint.…&quot;   9 minutes ago       Up 9 minutes                    0.0.0.0:81-&gt;80/tcp   MyNginx1</pre>
+
+**Why did the container stopped?**
+Container stopped because we changed the entry point to bash prompt once we exit it the container stops
+
+### How to get inside a running container
+Use exec command to access running containers `docker container exec -it MyNginx1 bash
+`
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container ls
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                NAMES
+b713fbf7b6d2        nginx               &quot;/docker-entrypoint.…&quot;   20 minutes ago      Up 20 minutes       0.0.0.0:81-&gt;80/tcp   MyNginx1
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container exec -it MyNginx1 bash
+root@b713fbf7b6d2:/# ls 
+bin  boot  dev	docker-entrypoint.d  docker-entrypoint.sh  etc	home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var
+root@b713fbf7b6d2:/# uname -a
+Linux b713fbf7b6d2 5.4.0-37-generic #41-Ubuntu SMP Wed Jun 3 18:57:02 UTC 2020 x86_64 GNU/Linux
+root@b713fbf7b6d2:/# 
+</pre>
+
+### Start a stopped container
+Use start command to start a stopped container with ai flag`docker container start -ai {containerId}
+`
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container ls -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                      PORTS               NAMES
+e8b3a17b8007        nginx               &quot;/docker-entrypoint.…&quot;   20 minutes ago      Exited (0) 14 minutes ago                       MyNginx2
+b713fbf7b6d2        nginx               &quot;/docker-entrypoint.…&quot;   22 minutes ago      Exited (0) 15 seconds ago                       MyNginx1
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ 
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container start -ai e8b
+root@e8b3a17b8007:/# ls 
+bin  boot  dev	docker-entrypoint.d  docker-entrypoint.sh  etc	home  lib  lib64  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp  usr  var</pre>
