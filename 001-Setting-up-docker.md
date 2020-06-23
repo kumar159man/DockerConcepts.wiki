@@ -6,7 +6,7 @@ Docker can be installed through package manager, In order to get the latest vers
 1. curl -fsSL https://get.docker.com -o get-docker.sh
 2. sh get-docker.sh
 
-Once docker set is complete it will ask for adding user to docker group. Advantage of adding user to the docker group is that sudo will be not required for each and every command
+Once docker set is complete it will ask for adding user to docker group. Advantage of adding user to the docker group is that sudo will be not required for each and every docker command
 
 Command to add user to docker group
 **sudo usermod -aG docker {username}**
