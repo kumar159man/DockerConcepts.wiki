@@ -129,7 +129,7 @@ a614c7d47659        nginx               &quot;/docker-entrypoint.…&quot;   2 h
 
 ### Remove container
 To remove a container use `docker container rm {containerId}`.
-`docker container rm {containerId}` will not be able to remove running container. In order to remove running container use -f flag `docker container rm {containerId}`
+`docker container rm {containerId}` will not be able to remove running container. In order to remove running container use -f flag `docker container rm -f {containerId}`
 
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container ls -a
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                         PORTS               NAMES
