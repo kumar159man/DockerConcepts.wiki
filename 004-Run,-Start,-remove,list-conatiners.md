@@ -146,4 +146,6 @@ a614c7d47659        nginx               &quot;/docker-entrypoint.…&quot;   2 h
 7a1e826a9a25        nginx               &quot;/docker-entrypoint.…&quot;   3 hours ago         Exited (0) 2 hours ago                             stoic_sutherland
 </pre>
 
-
+### Shorthand of detach(d) and publish(p) can be also used
+exp: `docker container run -p 80:80 -d --name mynginx nginx
+`
