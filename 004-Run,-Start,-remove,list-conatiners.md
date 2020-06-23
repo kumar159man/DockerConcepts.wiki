@@ -90,7 +90,60 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 124a0562fbb5        nginx:1.17          &quot;nginx -g &apos;daemon of…&quot;   14 seconds ago      Up 13 seconds       0.0.0.0:80-&gt;80/tcp   myNginxServer2
 </pre>
 
+### Getting logs of a container
+Now we are running the container as a background process . If we need to get the logs of the container then we need to us e `docker container logs {containerName}` command
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container logs myNginxServer2
+172.17.0.1 - - [23/Jun/2020:08:45:07 +0000] &quot;GET / HTTP/1.1&quot; 200 612 &quot;-&quot; &quot;Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:77.0) Gecko/20100101 Firefox/77.0&quot; &quot;-&quot;
+172.17.0.1 - - [23/Jun/2020:08:45:08 +0000] &quot;GET / HTTP/1.1&quot; 304 0 &quot;-&quot; &quot;Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:77.0) Gecko/20100101 Firefox/77.0&quot; &quot;-&quot;
+172.17.0.1 - - [23/Jun/2020:08:45:08 +0000] &quot;GET / HTTP/1.1&quot; 304 0 &quot;-&quot; &quot;Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:77.0) Gecko/20100101 Firefox/77.0&quot; &quot;-&quot;
+172.17.0.1 - - [23/Jun/2020:08:45:08 +0000] &quot;GET / HTTP/1.1&quot; 304 0 &quot;-&quot; &quot;Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:77.0) Gecko/20100101 Firefox/77.0&quot; &quot;-&quot;
+172.17.0.1 - - [23/Jun/2020:08:45:09 +0000] &quot;GET / HTTP/1.1&quot; 304 0 &quot;-&quot; &quot;Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:77.0) Gecko/20100101 Firefox/77.0&quot; &quot;-&quot;
+172.17.0.1 - - [23/Jun/2020:08:45:09 +0000] &quot;GET / HTTP/1.1&quot; 304 0 &quot;-&quot; &quot;Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:77.0) Gecko/20100101 Firefox/77.0&quot; &quot;-&quot;
+172.17.0.1 - - [23/Jun/2020:08:45:09 +0000] &quot;GET / HTTP/1.1&quot; 304 0 &quot;-&quot; &quot;Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:77.0) Gecko/20100101 Firefox/77.0&quot; &quot;-&quot;
+</pre>
+
+### Get the processes running inside a container
+`docker container top {containerName}` command is used to get the process level details inside a container
+
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container top myNginxServer2
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                7329                7313                0                   13:19               ?                   00:00:00            nginx: master process nginx -g daemon off;
+systemd+            7371                7329                0                   13:19               ?                   00:00:00            nginx: worker process
+</pre>
+
+### Stop a container
+To stop a container we need to use `docker container stop {containerId}` command
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container ls
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                NAMES
+124a0562fbb5        nginx:1.17          &quot;nginx -g &apos;daemon of…&quot;   About an hour ago   Up About an hour    0.0.0.0:80-&gt;80/tcp   myNginxServer2
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container stop 124
+124
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container ls -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                         PORTS               NAMES
+124a0562fbb5        nginx:1.17          &quot;nginx -g &apos;daemon of…&quot;   About an hour ago   Exited (0) 16 seconds ago                          myNginxServer2
+5e7ca2dd2717        nginx               &quot;/docker-entrypoint.…&quot;   2 hours ago         Exited (0) About an hour ago                       myNginxServer
+a614c7d47659        nginx               &quot;/docker-entrypoint.…&quot;   2 hours ago         Exited (0) 2 hours ago                             laughing_newton
+7a1e826a9a25        nginx               &quot;/docker-entrypoint.…&quot;   3 hours ago         Exited (0) 2 hours ago                             stoic_sutherland
+</pre>
 
 
+###Remove container
+To remove a container use `docker container rm {containerId}`.
+`docker container rm {containerId}` will not be able to remove running container. In order to remove running container use -f flag `docker container rm {containerId}`
+
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container ls -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                         PORTS               NAMES
+124a0562fbb5        nginx:1.17          &quot;nginx -g &apos;daemon of…&quot;   About an hour ago   Exited (0) 16 seconds ago                          myNginxServer2
+5e7ca2dd2717        nginx               &quot;/docker-entrypoint.…&quot;   2 hours ago         Exited (0) About an hour ago                       myNginxServer
+a614c7d47659        nginx               &quot;/docker-entrypoint.…&quot;   2 hours ago         Exited (0) 2 hours ago                             laughing_newton
+7a1e826a9a25        nginx               &quot;/docker-entrypoint.…&quot;   3 hours ago         Exited (0) 2 hours ago                             stoic_sutherland
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container rm -f 124
+124
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker container ls -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                         PORTS               NAMES
+5e7ca2dd2717        nginx               &quot;/docker-entrypoint.…&quot;   2 hours ago         Exited (0) About an hour ago                       myNginxServer
+a614c7d47659        nginx               &quot;/docker-entrypoint.…&quot;   2 hours ago         Exited (0) 2 hours ago                             laughing_newton
+7a1e826a9a25        nginx               &quot;/docker-entrypoint.…&quot;   3 hours ago         Exited (0) 2 hours ago                             stoic_sutherland
+</pre>
 
 
