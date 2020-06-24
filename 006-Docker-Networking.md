@@ -198,6 +198,10 @@ The first interface is the loopback device. Ignore it for now. Notice that the s
 PING google.com (172.217.166.110): 56 data bytes
 64 bytes from 172.217.166.110: seq=0 ttl=110 time=48.738 ms
 64 bytes from 172.217.166.110: seq=1 ttl=110 time=48.324 ms
+--- google.com ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 48.324/48.531/48.738 ms 
+</pre>
 
 Ping Alpine2(172.17.0.3) from Alpine1
 We were able to ping Alpine2 from Alpine1
@@ -219,8 +223,4 @@ ping: bad address &apos;Alpine2&apos;
 Detach from the container using detach sequence, CTRL + p CTRL + q (hold down CTRL and type p followed by q).
 
 
---- google.com ping statistics ---
-2 packets transmitted, 2 packets received, 0% packet loss
-round-trip min/avg/max = 48.324/48.531/48.738 ms 
-</pre>
 
