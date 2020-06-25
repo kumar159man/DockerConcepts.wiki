@@ -45,4 +45,29 @@ Status: Downloaded newer image for nginx:1.19.0-alpine
 docker.io/library/nginx:1.19.0-alpine
 </pre>
 
+### Docker Image Layers
+![](https://github.com/kumar159man/DockerConcepts/blob/master/Docker%20Image%20layers.jpg)
+
+Docker image file system is Union file system.
+
+Through history command we can have the details of different layer in an image . Command `docker image history {imageName:Tag}`
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker image history nginx:latest
+IMAGE               CREATED             CREATED BY                                      SIZE                COMMENT
+2622e6cca7eb        2 weeks ago         /bin/sh -c #(nop)  CMD [&quot;nginx&quot; &quot;-g&quot; &quot;daemon…   0B                  
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop)  STOPSIGNAL SIGTERM           0B                  
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop)  EXPOSE 80                    0B                  
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop)  ENTRYPOINT [&quot;/docker-entr…   0B                  
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop) COPY file:cc7d4f1d03426ebd…   1.04kB              
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop) COPY file:b96f664d94ca7bbe…   1.96kB              
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop) COPY file:d68fadb480cbc781…   1.09kB              
+&lt;missing&gt;           2 weeks ago         /bin/sh -c set -x     &amp;&amp; addgroup --system -…   62.9MB              
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop)  ENV PKG_RELEASE=1~buster     0B                  
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop)  ENV NJS_VERSION=0.4.1        0B                  
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop)  ENV NGINX_VERSION=1.19.0     0B                  
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop)  LABEL maintainer=NGINX Do…   0B                  
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop)  CMD [&quot;bash&quot;]                 0B                  
+&lt;missing&gt;           2 weeks ago         /bin/sh -c #(nop) ADD file:4d35f6c8bbbe6801c…   69.2MB              
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ 
+</pre>
+
 
