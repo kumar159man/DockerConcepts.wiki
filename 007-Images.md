@@ -50,6 +50,7 @@ docker.io/library/nginx:1.19.0-alpine
 
 Docker image file system is Union file system. Every layer has it's unique sha encrypted #.
 
+### How to get history of image layers
 Through history command we can have the details of different layer in an image . Command `docker image history {imageName:Tag}`
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker image history nginx:latest
 IMAGE               CREATED             CREATED BY                                      SIZE                COMMENT
@@ -70,4 +71,125 @@ IMAGE               CREATED             CREATED BY                              
 <font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ 
 </pre>
 
-
+### How to get metadata of an image
+Use inspect command to get the meta data. Command `docker image inspect {imageName}`
+<pre>docker image inspect nginx
+[
+    {
+        &quot;Id&quot;: &quot;sha256:2622e6cca7ebbb6e310743abce3fc47335393e79171b9d76ba9d4f446ce7b163&quot;,
+        &quot;RepoTags&quot;: [
+            &quot;nginx:latest&quot;
+        ],
+        &quot;RepoDigests&quot;: [
+            &quot;nginx@sha256:21f32f6c08406306d822a0e6e8b7dc81f53f336570e852e25fbe1e3e3d0d0133&quot;
+        ],
+        &quot;Parent&quot;: &quot;&quot;,
+        &quot;Comment&quot;: &quot;&quot;,
+        &quot;Created&quot;: &quot;2020-06-09T16:57:42.632836191Z&quot;,
+        &quot;Container&quot;: &quot;53e54c20f21e263548ac09475373e20dfef58dd38aebc6caec258b4ff6c2446c&quot;,
+        &quot;ContainerConfig&quot;: {
+            &quot;Hostname&quot;: &quot;53e54c20f21e&quot;,
+            &quot;Domainname&quot;: &quot;&quot;,
+            &quot;User&quot;: &quot;&quot;,
+            &quot;AttachStdin&quot;: false,
+            &quot;AttachStdout&quot;: false,
+            &quot;AttachStderr&quot;: false,
+            &quot;ExposedPorts&quot;: {
+                &quot;80/tcp&quot;: {}
+            },
+            &quot;Tty&quot;: false,
+            &quot;OpenStdin&quot;: false,
+            &quot;StdinOnce&quot;: false,
+            &quot;Env&quot;: [
+                &quot;PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin&quot;,
+                &quot;NGINX_VERSION=1.19.0&quot;,
+                &quot;NJS_VERSION=0.4.1&quot;,
+                &quot;PKG_RELEASE=1~buster&quot;
+            ],
+            &quot;Cmd&quot;: [
+                &quot;/bin/sh&quot;,
+                &quot;-c&quot;,
+                &quot;#(nop) &quot;,
+                &quot;CMD [\&quot;nginx\&quot; \&quot;-g\&quot; \&quot;daemon off;\&quot;]&quot;
+            ],
+            &quot;ArgsEscaped&quot;: true,
+            &quot;Image&quot;: &quot;sha256:096f75b5300eeb60b7ec16dcf3bcd48abcde14a9a379a96f42d5ffc26fcfdf1b&quot;,
+            &quot;Volumes&quot;: null,
+            &quot;WorkingDir&quot;: &quot;&quot;,
+            &quot;Entrypoint&quot;: [
+                &quot;/docker-entrypoint.sh&quot;
+            ],
+            &quot;OnBuild&quot;: null,
+            &quot;Labels&quot;: {
+                &quot;maintainer&quot;: &quot;NGINX Docker Maintainers &lt;docker-maint@nginx.com&gt;&quot;
+            },
+            &quot;StopSignal&quot;: &quot;SIGTERM&quot;
+        },
+        &quot;DockerVersion&quot;: &quot;18.09.7&quot;,
+        &quot;Author&quot;: &quot;&quot;,
+        &quot;Config&quot;: {
+            &quot;Hostname&quot;: &quot;&quot;,
+            &quot;Domainname&quot;: &quot;&quot;,
+            &quot;User&quot;: &quot;&quot;,
+            &quot;AttachStdin&quot;: false,
+            &quot;AttachStdout&quot;: false,
+            &quot;AttachStderr&quot;: false,
+            &quot;ExposedPorts&quot;: {
+                &quot;80/tcp&quot;: {}
+            },
+            &quot;Tty&quot;: false,
+            &quot;OpenStdin&quot;: false,
+            &quot;StdinOnce&quot;: false,
+            &quot;Env&quot;: [
+                &quot;PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin&quot;,
+                &quot;NGINX_VERSION=1.19.0&quot;,
+                &quot;NJS_VERSION=0.4.1&quot;,
+                &quot;PKG_RELEASE=1~buster&quot;
+            ],
+            &quot;Cmd&quot;: [
+                &quot;nginx&quot;,
+                &quot;-g&quot;,
+                &quot;daemon off;&quot;
+            ],
+            &quot;ArgsEscaped&quot;: true,
+            &quot;Image&quot;: &quot;sha256:096f75b5300eeb60b7ec16dcf3bcd48abcde14a9a379a96f42d5ffc26fcfdf1b&quot;,
+            &quot;Volumes&quot;: null,
+            &quot;WorkingDir&quot;: &quot;&quot;,
+            &quot;Entrypoint&quot;: [
+                &quot;/docker-entrypoint.sh&quot;
+            ],
+            &quot;OnBuild&quot;: null,
+            &quot;Labels&quot;: {
+                &quot;maintainer&quot;: &quot;NGINX Docker Maintainers &lt;docker-maint@nginx.com&gt;&quot;
+            },
+            &quot;StopSignal&quot;: &quot;SIGTERM&quot;
+        },
+        &quot;Architecture&quot;: &quot;amd64&quot;,
+        &quot;Os&quot;: &quot;linux&quot;,
+        &quot;Size&quot;: 132122017,
+        &quot;VirtualSize&quot;: 132122017,
+        &quot;GraphDriver&quot;: {
+            &quot;Data&quot;: {
+                &quot;LowerDir&quot;: &quot;/var/lib/docker/overlay2/23136e22714301b6ef187df970a65a795ac1fb1e9d361b59b98acd371b7b144c/diff:/var/lib/docker/overlay2/36a4ff3967798a90044811ebafe50b317087f600c9577655b86c88b806cbdb78/diff:/var/lib/docker/overlay2/0cf55471fe0b19c1fd8bbbcaa368178b60b2716302774ce0a1c46fb6c0b5e1de/diff:/var/lib/docker/overlay2/47e48849f502fdb398f8a6449184496a5d4e7a1ed24fb06da90bdaea4b2515c2/diff&quot;,
+                &quot;MergedDir&quot;: &quot;/var/lib/docker/overlay2/0a755893284a121ffe6175b6c32fa294265e398a62de3c6972df440b7e29f0f9/merged&quot;,
+                &quot;UpperDir&quot;: &quot;/var/lib/docker/overlay2/0a755893284a121ffe6175b6c32fa294265e398a62de3c6972df440b7e29f0f9/diff&quot;,
+                &quot;WorkDir&quot;: &quot;/var/lib/docker/overlay2/0a755893284a121ffe6175b6c32fa294265e398a62de3c6972df440b7e29f0f9/work&quot;
+            },
+            &quot;Name&quot;: &quot;overlay2&quot;
+        },
+        &quot;RootFS&quot;: {
+            &quot;Type&quot;: &quot;layers&quot;,
+            &quot;Layers&quot;: [
+                &quot;sha256:13cb14c2acd34e45446a50af25cb05095a17624678dbafbcc9e26086547c1d74&quot;,
+                &quot;sha256:d4cf327d8ef50eb2e31b646f17217a3baf455391bfd59bce47df50c770ff8c07&quot;,
+                &quot;sha256:7c7d7f4461826dd22f9234a81f9bed9c0bdb0b70b3ce66228bfc87418a9b8313&quot;,
+                &quot;sha256:9040af41bb6677b114134de15ddeb10b070eb1f940dbbe277574ee154d89f6b9&quot;,
+                &quot;sha256:f978b9ed3f26a49b55cf4849e4cadb29335be45a633cbe95a2f4e445e70086bf&quot;
+            ]
+        },
+        &quot;Metadata&quot;: {
+            &quot;LastTagTime&quot;: &quot;0001-01-01T00:00:00Z&quot;
+        }
+    }
+]
+</pre>
