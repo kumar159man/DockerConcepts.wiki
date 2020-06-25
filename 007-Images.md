@@ -30,3 +30,19 @@ elasticsearch       2                   5e9d896dc62c        21 months ago       
 * SIZE : Size of the image
 
 
+### Download image to host
+For downloading the image to host machine pull command is used. Lets download alpine version of nginx
+`docker pull {image:Tag} `. Below we have downloaded nginx alpine version
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker pull nginx:1.19.0-alpine
+1.19.0-alpine: Pulling from library/nginx
+cbdbe7a5bc2a: Pull complete 
+10c113fb0c77: Pull complete 
+9ba64393807b: Pull complete 
+262f9908119d: Pull complete 
+c4a057508f96: Pull complete 
+Digest: sha256:17ba9c1ca3dbea0b44f7c890862161c4976f66ebb33e8fdd4452417aebba8e64
+Status: Downloaded newer image for nginx:1.19.0-alpine
+docker.io/library/nginx:1.19.0-alpine
+</pre>
+
+
