@@ -48,7 +48,7 @@ docker.io/library/nginx:1.19.0-alpine
 ### Docker Image Layers
 ![](https://github.com/kumar159man/DockerConcepts/blob/master/Docker%20Image%20layers.jpg)
 
-Docker image file system is Union file system.
+Docker image file system is Union file system. Every layer has it's unique sha encrypted #.
 
 Through history command we can have the details of different layer in an image . Command `docker image history {imageName:Tag}`
 <pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker image history nginx:latest
