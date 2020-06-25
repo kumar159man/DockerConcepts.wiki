@@ -23,10 +23,10 @@ elasticsearch       2                   5e9d896dc62c        21 months ago       
 
 </pre>
 
-REPOSITORY: Image name
-Tag: tag a specific image, and multiple tags (image instances) can be associated with a single name, the name is really a repository for all tagged images of the same name. For example consider an image called fedora. It may be tagged with 18, 19, or 20, etc. to manage different versions.
-IMAGE ID :Every image has it's id
-CREATED : When image was created
-SIZE : Size of the image
+* REPOSITORY: Image name
+* Tag: tag a specific image, and multiple tags (image instances) can be associated with a single name, the name is really a repository for all tagged images of the same name. For example consider an image called fedora. It may be tagged with 18, 19, or 20, etc. to manage different versions.
+* IMAGE ID :Every image has it's id
+* CREATED : When image was created
+* SIZE : Size of the image
 
 
