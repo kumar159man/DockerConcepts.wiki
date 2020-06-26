@@ -193,3 +193,125 @@ Use inspect command to get the meta data. Command `docker image inspect {imageNa
     }
 ]
 </pre>
+
+
+### Image tags
+Let's talk about tags of an image. Let's go to docker hub and search for nginx and look into tag section
+![](https://github.com/kumar159man/DockerConcepts/blob/master/nginxTags.PNG)
+
+Let's pull images with tags 1.19.0, mainline and latest
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker pull nginx:1.19.0
+1.19.0: Pulling from library/nginx
+8559a31e96f4: Pull complete 
+8d69e59170f7: Pull complete 
+3f9f1ec1d262: Pull complete 
+d1f5ff4f210d: Pull complete 
+1e22bfa8652e: Pull complete 
+Digest: sha256:21f32f6c08406306d822a0e6e8b7dc81f53f336570e852e25fbe1e3e3d0d0133
+Status: Downloaded newer image for nginx:1.19.0
+docker.io/library/nginx:1.19.0
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker pull nginx:mainline
+mainline: Pulling from library/nginx
+Digest: sha256:21f32f6c08406306d822a0e6e8b7dc81f53f336570e852e25fbe1e3e3d0d0133
+Status: Downloaded newer image for nginx:mainline
+docker.io/library/nginx:mainline
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker pull nginx:latest
+latest: Pulling from library/nginx
+Digest: sha256:21f32f6c08406306d822a0e6e8b7dc81f53f336570e852e25fbe1e3e3d0d0133
+Status: Downloaded newer image for nginx:latest
+docker.io/library/nginx:latest
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ 
+</pre>
+
+**Observation**
+* When command `docker pull nginx:1.19.0` was fired then the docker engine was looking for the image in local it didn't find it and downloaded the image form docker hub. For the image sha256:21f32f6c08406306d822a0e6e8b7dc81f53f336570e852e25fbe1e3e3d0d0133  was generated
+* When we try to pull  nginx:mainline and  nginx:latest same sha value could be seen
+* This means a single image can be given multiple tags 
+
+Lets list these images. Image Id is same for all the tags.
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker image ls
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+nginx               1.19.0              2622e6cca7eb        2 weeks ago         132MB
+nginx               latest              2622e6cca7eb        2 weeks ago         132MB
+nginx               mainline            2622e6cca7eb        2 weeks ago         132MB
+</pre>
+
+### Image tagging
+Let's re tag the nginx latest image by using 
+`docker image tag SOURCE_IMAGE[:TAG] TARGET_IMAGE[:TAG]`
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker image ls
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+nginx               1.19.0              2622e6cca7eb        2 weeks ago         132MB
+nginx               latest              2622e6cca7eb        2 weeks ago         132MB
+nginx               mainline            2622e6cca7eb        2 weeks ago         132MB
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker image tag nginx:latest makumar159/mydockeimg_1234
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker image ls
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+nginx               1.19.0              2622e6cca7eb        2 weeks ago         132MB
+nginx               latest              2622e6cca7eb        2 weeks ago         132MB
+nginx               mainline            2622e6cca7eb        2 weeks ago         132MB
+makumar159/mydockeimg_1234   latest              2622e6cca7eb        2 weeks ago         132MB
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ 
+</pre>
+
+A new Repository has been created makumar159/mydockeimg_1234 with tag latest
+
+### Push this image to docker hub
+You should have an account on docker hub before pushing the image to docker hub and a repo
+
+use `docker login` for pushing the image to docker hub. It stores the credential in profile. After pushing the image run command `docker logout` to flush the credentials.
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker login
+Login with your Docker ID to push and pull images from Docker Hub. If you don&apos;t have a Docker ID, head over to https://hub.docker.com to create one.
+Username: makumar159
+Password: 
+WARNING! Your password will be stored unencrypted in /home/myubuntu/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+</pre>
+
+Now use `docker push` to push the image to docker hub
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker push makumar159/mydockeimg_1234
+The push refers to repository [docker.io/makumar159/mydockeimg_1234]
+f978b9ed3f26: Pushed 
+9040af41bb66: Pushed 
+7c7d7f446182: Pushed 
+d4cf327d8ef5: Pushed 
+13cb14c2acd3: Pushed 
+latest: digest: sha256:0efad4d09a419dc6d574c3c3baacb804a530acd61d5eba72cb1f14e1f5ac0c8f size: 1362
+</pre>
+
+In docker hub image can be seen
+![](https://github.com/kumar159man/DockerConcepts/blob/master/dockerPush1.PNG)
+
+Now let's retag and push again
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker image tag makumar159/mydockeimg_1234:latest makumar159/mydockeimg_1234:1.0.01
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker image ls
+REPOSITORY                   TAG                 IMAGE ID            CREATED             SIZE
+nginx                        1.19.0              2622e6cca7eb        2 weeks ago         132MB
+nginx                        latest              2622e6cca7eb        2 weeks ago         132MB
+nginx                        mainline            2622e6cca7eb        2 weeks ago         132MB
+makumar159/mydockeimg_1234   1.0.01              2622e6cca7eb        2 weeks ago         132MB
+makumar159/mydockeimg_1234   latest              2622e6cca7eb        2 weeks ago         132MB
+</pre>
+
+
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~</b></font>$ docker push makumar159/mydockeimg_1234:1.0.01
+The push refers to repository [docker.io/makumar159/mydockeimg_1234]
+f978b9ed3f26: Layer already exists 
+9040af41bb66: Layer already exists 
+7c7d7f446182: Layer already exists 
+d4cf327d8ef5: Layer already exists 
+13cb14c2acd3: Layer already exists 
+1.0.01: digest: sha256:0efad4d09a419dc6d574c3c3baacb804a530acd61d5eba72cb1f14e1f5ac0c8f size: 1362
+</pre>
+
+Like download image will check for difference in layers and push the change accordingly
+In docker hub we can see this tag 
+![](https://github.com/kumar159man/DockerConcepts/blob/master/dockerPush2.PNG)
+
+
+
+
+
+
+ 
