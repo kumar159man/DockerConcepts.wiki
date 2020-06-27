@@ -391,6 +391,98 @@ Image has been created
 </pre>
 
 
+### Let's create an nginx image and use custom index.html file
+once you start nginx and hit localhost:80 a static web page is displayed lets edit that file and see whether we are getting same image while starting the container
+Location of nginx index.html file : **/usr/share/nginx/html**
+**Let's write the docker file**
+```
+# Taking nginx as a base image
+FROM nginx
+LABEL nginx with custom index.html file
+# Changing the work directory
+WORKDIR /usr/share/nginx/html/
+# Copying the index.html file
+COPY index.html index.html
+```
+**Custom index.html file**
+```
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome</title>
+<style>
+    body {
+        width: 35em;
+        margin: 0 auto;
+        font-family: Tahoma, Verdana, Arial, sans-serif;
+    }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx! container hosted on ubuntu</h1>
+<p>If you see this page, the nginx web server is successfully installed and
+working. Further configuration is required.</p>
 
+<p>For online documentation and support please refer to
+<a href="http://nginx.org/">nginx.org</a>.<br/>
+Commercial support is available at
+<a href="http://nginx.com/">nginx.com</a>.</p>
+
+<p><em>Thank you for using nginx over the container</em></p>
+</body>
+</html>
+
+```
+
+Create a docker file and index.html file and then issue command `docker image build -t mycustomnginx:1.0.1 .
+`
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile/dockerfileforCustomNginx</b></font>$ docker image build -t mycustomnginx:1.0.1 .
+Sending build context to Docker daemon  3.584kB
+Step 1/4 : FROM nginx
+ ---&gt; 2622e6cca7eb
+Step 2/4 : LABEL nginx with custom index.html file
+ ---&gt; Running in c428b9cb5482
+Removing intermediate container c428b9cb5482
+ ---&gt; 120e5c77af34
+Step 3/4 : WORKDIR /usr/share/nginx/html/
+ ---&gt; Running in 9ae895ea7bf5
+Removing intermediate container 9ae895ea7bf5
+ ---&gt; d28deea83084
+Step 4/4 : COPY index.html index.html
+ ---&gt; f5433506bc08
+Successfully built f5433506bc08
+Successfully tagged mycustomnginx:1.0.1
+</pre>
+
+**Run the image and then curl localhost**
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile/dockerfileforCustomNginx</b></font>$ docker container run -itd -p 80:80 mycustomnginx:1.0.1
+37ac2c76549227c44f383f885c3be79d0e7e5857caa1f0a7606e4160aad83d12
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile/dockerfileforCustomNginx</b></font>$ curl localhost
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome&lt;/title&gt;
+&lt;style&gt;
+    body {
+        width: 35em;
+        margin: 0 auto;
+        font-family: Tahoma, Verdana, Arial, sans-serif;
+    }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome to nginx! container hosted on ubuntu&lt;/h1&gt;
+&lt;p&gt;If you see this page, the nginx web server is successfully installed and
+working. Further configuration is required.&lt;/p&gt;
+
+&lt;p&gt;For online documentation and support please refer to
+&lt;a href=&quot;http://nginx.org/&quot;&gt;nginx.org&lt;/a&gt;.&lt;br/&gt;
+Commercial support is available at
+&lt;a href=&quot;http://nginx.com/&quot;&gt;nginx.com&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Thank you for using nginx over the container&lt;/em&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
 
 
