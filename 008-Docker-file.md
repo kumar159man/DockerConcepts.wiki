@@ -14,6 +14,7 @@ CMD [“echo”,”Image created”] # Once you spin the container from the imag
 ``` 
 
 ### Keywords in a docker file
+* **#** is used for providing comments
 * **FROM** Sets the Base Image for subsequent instructions.
 * **MAINTAINER** (deprecated - use LABEL instead) Set the Author field of the generated images.
 * **RUN** execute any commands in a new layer on top of the current image and commit the results.
