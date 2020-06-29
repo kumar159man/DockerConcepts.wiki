@@ -147,5 +147,25 @@ cc47eeb0608ce5c3e182ab2bb2d7860f448f21ae2f5fedbc31978f98bd05a3b6
             }
 </pre>
 
+### Bind mounting
+Another way to handle persistent data is to use bind mounting. In bind mounting we are telling container to share the host space to handle persistent data.
+It is same as -v flag 
+command to do that `docker container run -d -p 80:80 -v {host path}:{container path} nginx`
+
+Let us try out an example . Spin up a nginx container and bind a host path with /usr/share/nginx/html directory of the container
+once the container spins we will see all the files present on the host directory on the container
+Contents on host directory
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile/dockerfileforCustomNginx</b></font>$ ls
+Dockerfile  index.html  t1.txt
+</pre>
+
+**Start the container with bind mounting**
+<pre><font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile/dockerfileforCustomNginx</b></font>$ docker container run -d -p 80:80 -v /home/myubuntu/Desktop/docKerFile/dockerfileforCustomNginx:/usr/share/nginx/html/ nginx
+555174f01cdf975da53fa9e708e66f229907eff3a356fb774b17fe0f521a19a2
+<font color="#4E9A06"><b>myubuntu@myubuntu-VirtualBox</b></font>:<font color="#3465A4"><b>~/Desktop/docKerFile/dockerfileforCustomNginx</b></font>$ docker container exec -it 555 bash
+root@555174f01cdf:/# cd /usr/share/nginx/html/
+root@555174f01cdf:/usr/share/nginx/html# ls
+Dockerfile  index.html	t1.txt
+</pre>
 
  
